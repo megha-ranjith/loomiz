@@ -1,0 +1,1 @@
+import{m as a,j as s}from"./index-COx7PGw7.js";const r={hidden:{opacity:0,y:28},visible:{opacity:1,y:0}};function d({children:i,delay:t=0,className:n,as:o="div"}){const e=a[o];return s.jsx(e,{className:n,variants:r,initial:"hidden",whileInView:"visible",viewport:{once:!0,amount:.2},transition:{duration:.6,ease:[.22,1,.36,1],delay:t},children:i})}export{d as R};

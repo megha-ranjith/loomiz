@@ -15,7 +15,9 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as LuhStyleRouteImport } from './routes/luh-style'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LuhStyleSplatRouteImport } from './routes/luh-style.$'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -47,39 +49,55 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LuhStyleSplatRoute = LuhStyleSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => LuhStyleRoute,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/luh-style': typeof LuhStyleRoute
+  '/luh-style': typeof LuhStyleRouteWithChildren
   '/pricing': typeof PricingRoute
   '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/chat': typeof ApiChatRoute
+  '/luh-style/$': typeof LuhStyleSplatRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/luh-style': typeof LuhStyleRoute
+  '/luh-style': typeof LuhStyleRouteWithChildren
   '/pricing': typeof PricingRoute
   '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/chat': typeof ApiChatRoute
+  '/luh-style/$': typeof LuhStyleSplatRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/luh-style': typeof LuhStyleRoute
+  '/luh-style': typeof LuhStyleRouteWithChildren
   '/pricing': typeof PricingRoute
   '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/chat': typeof ApiChatRoute
+  '/luh-style/$': typeof LuhStyleSplatRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +109,8 @@ export interface FileRouteTypes {
     | '/resources'
     | '/sitemap.xml'
     | '/api/chat'
+    | '/luh-style/$'
+    | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +120,8 @@ export interface FileRouteTypes {
     | '/resources'
     | '/sitemap.xml'
     | '/api/chat'
+    | '/luh-style/$'
+    | '/api/auth/$'
   id:
     | '__root__'
     | '/'
@@ -109,16 +131,19 @@ export interface FileRouteTypes {
     | '/resources'
     | '/sitemap.xml'
     | '/api/chat'
+    | '/luh-style/$'
+    | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  LuhStyleRoute: typeof LuhStyleRoute
+  LuhStyleRoute: typeof LuhStyleRouteWithChildren
   PricingRoute: typeof PricingRoute
   ResourcesRoute: typeof ResourcesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiChatRoute: typeof ApiChatRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -165,6 +190,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/luh-style/$': {
+      id: '/luh-style/$'
+      path: '/$'
+      fullPath: '/luh-style/$'
+      preLoaderRoute: typeof LuhStyleSplatRouteImport
+      parentRoute: typeof LuhStyleRoute
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -172,17 +204,37 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
+
+interface LuhStyleRouteChildren {
+  LuhStyleSplatRoute: typeof LuhStyleSplatRoute
+}
+
+const LuhStyleRouteChildren: LuhStyleRouteChildren = {
+  LuhStyleSplatRoute: LuhStyleSplatRoute,
+}
+
+const LuhStyleRouteWithChildren = LuhStyleRoute._addFileChildren(
+  LuhStyleRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  LuhStyleRoute: LuhStyleRoute,
+  LuhStyleRoute: LuhStyleRouteWithChildren,
   PricingRoute: PricingRoute,
   ResourcesRoute: ResourcesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiChatRoute: ApiChatRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

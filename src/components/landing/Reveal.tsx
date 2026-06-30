@@ -13,7 +13,12 @@ interface RevealProps {
   as?: "div" | "section" | "li" | "span";
 }
 
-export function Reveal({ children, delay = 0, className, as = "div" }: RevealProps) {
+export function Reveal({
+  children,
+  delay = 0,
+  className,
+  as = "div",
+}: RevealProps) {
   const MotionTag = motion[as];
   return (
     <MotionTag

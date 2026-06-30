@@ -30,6 +30,12 @@
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-cream: var(--cream);
+  --color-ivory: #fbf8f1;
+  --color-pearl: #fffdf8;
+  --color-champagne: #d8b65a;
+  --color-ink: #171411;
+  --color-charcoal: #3a332b;
+  --color-line: #e9dec7;
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -40,9 +46,12 @@
   --font-serif: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
 
-  --shadow-soft: 0 4px 24px -8px color-mix(in oklab, var(--primary) 14%, transparent);
-  --shadow-card: 0 10px 40px -16px color-mix(in oklab, var(--primary) 20%, transparent);
-  --shadow-glow: 0 20px 60px -20px color-mix(in oklab, var(--gold) 50%, transparent);
+  --shadow-soft: 0 4px 24px -8px
+    color-mix(in oklab, var(--primary) 14%, transparent);
+  --shadow-card: 0 10px 40px -16px
+    color-mix(in oklab, var(--primary) 20%, transparent);
+  --shadow-glow: 0 20px 60px -20px
+    color-mix(in oklab, var(--gold) 50%, transparent);
 }
 
 :root {
@@ -121,7 +130,11 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, h4, .font-serif {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-serif {
     font-family: var(--font-serif);
   }
 }
@@ -159,13 +172,23 @@
 }
 
 @keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
 }
 
 @keyframes float-soft {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(-1.5deg); }
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-1.5deg);
+  }
 }
 
 @utility animate-float-slow {

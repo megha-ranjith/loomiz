@@ -1,0 +1,150 @@
+
+> dev
+> vite dev --host 127.0.0.1
+
+Port 8080 is in use, trying another one...
+Port 8081 is in use, trying another one...
+
+  [32m[1mVITE[22m v7.3.5[39m  [2mready in [0m[1m2564[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m8082[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[vite] connected.
+Generated path "/luh-style" for route "/luh-style" matched route "/luh-style/$" instead. This can happen when multiple route templates resolve to the same URL. Use the route template that matches the intended route, or adjust params.stringify if it changed the target path.
+Generated path "/luh-style" for route "/luh-style" matched route "/luh-style/$" instead. This can happen when multiple route templates resolve to the same URL. Use the route template that matches the intended route, or adjust params.stringify if it changed the target path.
+Generated path "/luh-style" for route "/luh-style" matched route "/luh-style/$" instead. This can happen when multiple route templates resolve to the same URL. Use the route template that matches the intended route, or adjust params.stringify if it changed the target path.
+<Router basename="/luh-style"> is not able to match the URL "/" because it does not start with the basename, so the <Router> won't render anything.
+<Router basename="/luh-style"> is not able to match the URL "/" because it does not start with the basename, so the <Router> won't render anything.
+[2m3:09:19 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routes/luh-style.tsx[22m
+[vite] program reload
+[2m3:09:19 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routes/luh-style.$.tsx[22m
+[2m3:10:18 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routes/luh-style.tsx[22m
+[2m3:10:18 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routeTree.gen.ts[22m
+[2m3:10:19 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routeTree.gen.ts[22m
+Generated path "/luh-style" for route "/luh-style" matched route "/luh-style/$" instead. This can happen when multiple route templates resolve to the same URL. Use the route template that matches the intended route, or adjust params.stringify if it changed the target path.
+Generated path "/luh-style" for route "/luh-style" matched route "/luh-style/$" instead. This can happen when multiple route templates resolve to the same URL. Use the route template that matches the intended route, or adjust params.stringify if it changed the target path.
+Generated path "/luh-style" for route "/luh-style" matched route "/luh-style/$" instead. This can happen when multiple route templates resolve to the same URL. Use the route template that matches the intended route, or adjust params.stringify if it changed the target path.
+Generated path "/luh-style" for route "/luh-style" matched route "/luh-style/$" instead. This can happen when multiple route templates resolve to the same URL. Use the route template that matches the intended route, or adjust params.stringify if it changed the target path.
+Generated path "/luh-style" for route "/luh-style" matched route "/luh-style/$" instead. This can happen when multiple route templates resolve to the same URL. Use the route template that matches the intended route, or adjust params.stringify if it changed the target path.
+[2m3:11:57 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routes/luh-style.tsx[22m
+[vite] program reload
+File C:\Users\ASUS\Desktop\Landing Page 2\src\routeTree.gen.ts was modified by another process during processing.
+[2m3:12:24 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routeTree.gen.ts[22m
+[2m3:12:25 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routeTree.gen.ts[22m
+File C:\Users\ASUS\Desktop\Landing Page 2\src\routeTree.gen.ts was modified by another process during processing.
+[2m3:13:22 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routeTree.gen.ts[22m
+[2m3:13:23 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routeTree.gen.ts[22m
+<Router basename="/luh-style/app"> is not able to match the URL "/" because it does not start with the basename, so the <Router> won't render anything.
+Generated path "/luh-style" for route "/luh-style" matched route "/luh-style/$" instead. This can happen when multiple route templates resolve to the same URL. Use the route template that matches the intended route, or adjust params.stringify if it changed the target path.
+Generated path "/luh-style" for route "/luh-style" matched route "/luh-style/$" instead. This can happen when multiple route templates resolve to the same URL. Use the route template that matches the intended route, or adjust params.stringify if it changed the target path.
+[2m3:14:59 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routes/luh-style.$.tsx[22m
+[vite] program reload
+File C:\Users\ASUS\Desktop\Landing Page 2\src\routeTree.gen.ts was modified by another process during processing.
+[2m3:15:25 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routeTree.gen.ts[22m
+[2m3:15:26 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routeTree.gen.ts[22m
+File C:\Users\ASUS\Desktop\Landing Page 2\src\routeTree.gen.ts was modified by another process during processing.
+[2m3:15:55 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routeTree.gen.ts[22m
+[2m3:15:56 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routeTree.gen.ts[22m
+[2m3:22:41 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routes/luh-style.tsx[22m
+[vite] program reload
+File C:\Users\ASUS\Desktop\Landing Page 2\src\routeTree.gen.ts was modified by another process during processing.
+[2m3:23:01 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routeTree.gen.ts[22m
+Error: Error transforming route file C:/Users/ASUS/Desktop/Landing Page 2/src/routes/luh-style.tsx: SyntaxError: 'return' outside of function. (586:2)
+    at file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/@tanstack/router-generator/dist/esm/generator.js:143:13
+    at async generate (file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/@tanstack/router-plugin/dist/esm/core/router-generator-plugin.js:39:4)
+    at async PluginContext.watchChange (file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/@tanstack/router-plugin/dist/esm/core/router-generator-plugin.js:49:4)
+    at async Promise.all (index 2)
+    at async EnvironmentPluginContainer.hookParallel (file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/vite/dist/node/chunks/config.js:28741:3)
+    at async EnvironmentPluginContainer.watchChange (file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/vite/dist/node/chunks/config.js:28901:3)
+    at async Promise.all (index 0)
+    at async FSWatcher.<anonymous> (file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/vite/dist/node/chunks/config.js:25658:3)
+[2m3:23:43 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routes/luh-style.tsx[22m
+Error: Error transforming route file C:/Users/ASUS/Desktop/Landing Page 2/src/routes/luh-style.tsx: SyntaxError: 'return' outside of function. (585:2)
+    at file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/@tanstack/router-generator/dist/esm/generator.js:143:13
+    at async generate (file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/@tanstack/router-plugin/dist/esm/core/router-generator-plugin.js:39:4)
+    at async PluginContext.watchChange (file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/@tanstack/router-plugin/dist/esm/core/router-generator-plugin.js:49:4)
+    at async Promise.all (index 2)
+    at async EnvironmentPluginContainer.hookParallel (file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/vite/dist/node/chunks/config.js:28741:3)
+    at async EnvironmentPluginContainer.watchChange (file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/vite/dist/node/chunks/config.js:28901:3)
+    at async Promise.all (index 0)
+    at async FSWatcher.<anonymous> (file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/vite/dist/node/chunks/config.js:25658:3)
+[2m3:24:14 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routes/luh-style.tsx[22m
+[2m3:24:53 PM[22m [36m[1m[vite][22m[39m [32m.env changed, restarting server...[39m
+[2m3:24:53 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mpage reload [39m[2msrc/routes/luh-style.tsx[22m
+[2m3:24:53 PM[22m [36m[1m[vite][22m[39m server restarted.
+Error: Error transforming route file C:/Users/ASUS/Desktop/Landing Page 2/src/routes/api/auth.ts: SyntaxError: Missing semicolon. (8:19)
+    at file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/@tanstack/router-generator/dist/esm/generator.js:143:13
+    at async generate (file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/@tanstack/router-plugin/dist/esm/core/router-generator-plugin.js:39:4)
+    at async PluginContext.watchChange (file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/@tanstack/router-plugin/dist/esm/core/router-generator-plugin.js:49:4)
+    at async Promise.all (index 2)
+    at async EnvironmentPluginContainer.hookParallel (file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/vite/dist/node/chunks/config.js:28741:3)
+    at async EnvironmentPluginContainer.watchChange (file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/vite/dist/node/chunks/config.js:28901:3)
+    at async Promise.all (index 0)
+    at async onFileAddUnlink (file:///C:/Users/ASUS/Desktop/Landing%20Page%202/node_modules/vite/dist/node/chunks/config.js:25640:3)
+Warning: Route file "C:/Users/ASUS/Desktop/Landing Page 2/src/routes/api/auth.ts" does not export a Route. This file will not be included in the route tree.
+
+If this file is not intended to be a route, you can exclude it using one of these options:
+  1. Rename the file to "C:\Users\ASUS\Desktop\Landing Page 2\src\routes\api\-auth.ts" (prefix with "-")
+  2. Use 'routeFileIgnorePattern' in your config to match this file
+
+Current configuration:
+  routeFileIgnorePrefix: "-"
+  routeFileIgnorePattern: undefined
+Warning: Route file "C:/Users/ASUS/Desktop/Landing Page 2/src/routes/api/auth.ts" does not export a Route. This file will not be included in the route tree.
+
+If this file is not intended to be a route, you can exclude it using one of these options:
+  1. Rename the file to "C:\Users\ASUS\Desktop\Landing Page 2\src\routes\api\-auth.ts" (prefix with "-")
+  2. Use 'routeFileIgnorePattern' in your config to match this file
+
+Current configuration:
+  routeFileIgnorePrefix: "-"
+  routeFileIgnorePattern: undefined
+Warning: Route file "C:/Users/ASUS/Desktop/Landing Page 2/src/routes/api/auth.ts" does not export a Route. This file will not be included in the route tree.
+
+If this file is not intended to be a route, you can exclude it using one of these options:
+  1. Rename the file to "C:\Users\ASUS\Desktop\Landing Page 2\src\routes\api\-auth.ts" (prefix with "-")
+  2. Use 'routeFileIgnorePattern' in your config to match this file
+
+Current configuration:
+  routeFileIgnorePrefix: "-"
+  routeFileIgnorePattern: undefined
+Warning: Route file "C:/Users/ASUS/Desktop/Landing Page 2/src/routes/api/auth.ts" does not export a Route. This file will not be included in the route tree.
+
+If this file is not intended to be a route, you can exclude it using one of these options:
+  1. Rename the file to "C:\Users\ASUS\Desktop\Landing Page 2\src\routes\api\-auth.ts" (prefix with "-")
+  2. Use 'routeFileIgnorePattern' in your config to match this file
+
+Current configuration:
+  routeFileIgnorePrefix: "-"
+  routeFileIgnorePattern: undefined
+Warning: Route file "C:/Users/ASUS/Desktop/Landing Page 2/src/routes/api/auth.ts" does not export a Route. This file will not be included in the route tree.
+
+If this file is not intended to be a route, you can exclude it using one of these options:
+  1. Rename the file to "C:\Users\ASUS\Desktop\Landing Page 2\src\routes\api\-auth.ts" (prefix with "-")
+  2. Use 'routeFileIgnorePattern' in your config to match this file
+
+Current configuration:
+  routeFileIgnorePrefix: "-"
+  routeFileIgnorePattern: undefined
+Warning: Route file "C:/Users/ASUS/Desktop/Landing Page 2/src/routes/api/auth.ts" does not export a Route. This file will not be included in the route tree.
+
+If this file is not intended to be a route, you can exclude it using one of these options:
+  1. Rename the file to "C:\Users\ASUS\Desktop\Landing Page 2\src\routes\api\-auth.ts" (prefix with "-")
+  2. Use 'routeFileIgnorePattern' in your config to match this file
+
+Current configuration:
+  routeFileIgnorePrefix: "-"
+  routeFileIgnorePattern: undefined
+Warning: Route file "C:/Users/ASUS/Desktop/Landing Page 2/src/routes/api/auth.ts" does not export a Route. This file will not be included in the route tree.
+
+If this file is not intended to be a route, you can exclude it using one of these options:
+  1. Rename the file to "C:\Users\ASUS\Desktop\Landing Page 2\src\routes\api\-auth.ts" (prefix with "-")
+  2. Use 'routeFileIgnorePattern' in your config to match this file
+
+Current configuration:
+  routeFileIgnorePrefix: "-"
+  routeFileIgnorePattern: undefined
+[vite] connected.
+Generated path "/luh-style" for route "/luh-style" matched route "/luh-style/$" instead. This can happen when multiple route templates resolve to the same URL. Use the route template that matches the intended route, or adjust params.stringify if it changed the target path.
+Generated path "/luh-style" for route "/luh-style" matched route "/luh-style/$" instead. This can happen when multiple route templates resolve to the same URL. Use the route template that matches the intended route, or adjust params.stringify if it changed the target path.
+Generated path "/luh-style" for route "/luh-style" matched route "/luh-style/$" instead. This can happen when multiple route templates resolve to the same URL. Use the route template that matches the intended route, or adjust params.stringify if it changed the target path.

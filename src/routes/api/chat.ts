@@ -1,16 +1,25 @@
-import {
-  createAiProvider,
-  getAiModelName,
-  getFallbackAiProviders,
-} from "@/lib/ai-gateway.server";
+import { createLovableAiGatewayProvider } from "@/lib/ai-gateway.server";
 import { createFileRoute } from "@tanstack/react-router";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
 
 type ChatRequestBody = { messages?: unknown };
 
-const SYSTEM_PROMPT = `You are a helpful assistant for the website.
-You can help with product questions, onboarding, pricing, and general business guidance.
-Be warm, concise, and helpful. Use short paragraphs and bullets when needed.`;
+const SYSTEM_PROMPT = `You are "Loómiz Assistant", the friendly support assistant for Loómiz —
+an all-in-one platform for tailoring and boutique businesses.
+
+Loómiz has two products:
+- TailorPro: business management — orders, customers, staff, payments, calendar, bookings, analytics.
+- Luh Style: fashion discovery & social — trends, reels, outfits, designers and boutiques near you.
+
+Help users understand features, pricing tiers (Starter, Growth, Atelier), how to get started,
+booking appointments, growing their boutique, and general fashion/tailoring business questions.
+
+Style rules:
+- Be warm, concise and helpful. Use short paragraphs and bullet points.
+- Use markdown for formatting.
+- If asked something unrelated to Loómiz, gently steer back, but still be helpful for general
+  fashion/tailoring business advice.
+- Never invent account-specific data; suggest the relevant product area instead.`;
 
 export const Route = createFileRoute("/api/chat")({
   server: {
@@ -21,37 +30,23 @@ export const Route = createFileRoute("/api/chat")({
           return new Response("Messages are required", { status: 400 });
         }
 
-        const fallbackProviders = getFallbackAiProviders();
-        const firstErrorMessages: string[] = [];
-
-        for (const providerName of fallbackProviders) {
-          try {
-            const provider = createAiProvider(providerName);
-            const modelName = getAiModelName(providerName);
-            const model = provider(modelName);
-            const convertedMessages = await convertToModelMessages(messages as UIMessage[]);
-
-            const result = await streamText({
-              model,
-              system: SYSTEM_PROMPT,
-              messages: convertedMessages,
-            });
-
-            return result.toUIMessageStreamResponse({
-              originalMessages: messages as UIMessage[],
-            });
-          } catch (error) {
-            const message = error instanceof Error ? error.message : String(error);
-            firstErrorMessages.push(`${providerName}: ${message}`);
-            console.error(`Chat provider failed (${providerName})`, error);
-          }
+        const key = process.env.LOVABLE_API_KEY;
+        if (!key) {
+          return new Response("Missing LOVABLE_API_KEY", { status: 500 });
         }
 
-        const message =
-          firstErrorMessages.length > 0
-            ? firstErrorMessages.join(" | ")
-            : "AI provider error";
-        return new Response(message, { status: 500 });
+        const gateway = createLovableAiGatewayProvider(key);
+        const model = gateway("google/gemini-3-flash-preview");
+
+        const result = streamText({
+          model,
+          system: SYSTEM_PROMPT,
+          messages: await convertToModelMessages(messages as UIMessage[]),
+        });
+
+        return result.toUIMessageStreamResponse({
+          originalMessages: messages as UIMessage[],
+        });
       },
     },
   },

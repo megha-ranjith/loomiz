@@ -18,56 +18,9 @@ function messageText(message: UIMessage) {
     .join("");
 }
 
-function getErrorMessage(err: unknown) {
-  const message =
-    err instanceof Error
-      ? err.message
-      : typeof err === "string"
-        ? err
-        : "Something went wrong. Please try again.";
-
-  if (/quota|billing|insufficient_quota|429/i.test(message)) {
-    return "Your AI provider quota is exhausted. Please add billing credits or switch to another API key/model.";
-  }
-
-  if (/api key|missing .*key|unauthorized|authentication|401|403/i.test(message)) {
-    return "The chatbot API key is missing or invalid. Please check your provider settings.";
-  }
-
-  if (message === "An error occurred." || message.toLowerCase() === "an error occurred") {
-    return "The AI service is unavailable right now. This usually means the provider quota is exhausted or the key settings need to be updated.";
-  }
-
-  return message;
-}
-
-function getFallbackReply(input: string) {
-  const text = input.toLowerCase();
-
-  if (text.includes("pricing") || text.includes("cost") || text.includes("plan")) {
-    return "Our pricing is designed for different business sizes. Starter is great for getting started, Growth helps teams scale, and Atelier is for premium boutique operations. If you want, I can walk you through the best fit for your business.";
-  }
-
-  if (text.includes("tailorpro") || text.includes("orders") || text.includes("booking") || text.includes("calendar")) {
-    return "TailorPro is built to help manage orders, customers, staff, payments, bookings, and reporting in one place. It’s especially useful when you want your boutique operations to stay organized and consistent.";
-  }
-
-  if (text.includes("luh style") || text.includes("fashion") || text.includes("social")) {
-    return "Luh Style helps boutiques connect with customers through fashion discovery, trend content, and social-style features that support brand visibility and engagement.";
-  }
-
-  if (text.includes("how to get started") || text.includes("start")) {
-    return "A good way to start is by choosing the right plan, setting up your catalog and bookings, and training your team on daily workflows. Once the basics are live, you can optimize your marketing and customer experience.";
-  }
-
-  return "I’m here to help with product questions, pricing, onboarding, and boutique growth. If the AI service is temporarily unavailable, you can still use the website details here or contact support for a more specific answer.";
-}
-
 export function ChatBot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
-  const [lastUserInput, setLastUserInput] = useState("");
-  const [fallbackReply, setFallbackReply] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -90,21 +43,9 @@ export function ChatBot() {
   const submit = (text: string) => {
     const value = text.trim();
     if (!value || isLoading) return;
-    setLastUserInput(value);
-    setFallbackReply(null);
     sendMessage({ text: value });
     setInput("");
   };
-
-  useEffect(() => {
-    if (!error) {
-      return;
-    }
-
-    if (lastUserInput.trim()) {
-      setFallbackReply(getFallbackReply(lastUserInput));
-    }
-  }, [error, lastUserInput]);
 
   return (
     <>
@@ -144,12 +85,21 @@ export function ChatBot() {
             {/* Header */}
             <div className="flex items-center gap-3 border-b border-border bg-primary px-4 py-3.5 text-primary-foreground">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-foreground/10">
-                <img src={chatAvatar} alt="" width={512} height={512} className="h-8 w-8 object-contain" />
+                <img
+                  src={chatAvatar}
+                  alt=""
+                  width={512}
+                  height={512}
+                  className="h-8 w-8 object-contain"
+                />
               </span>
               <div className="flex-1">
-                <p className="font-serif text-sm font-bold leading-tight">Loómiz Assistant</p>
+                <p className="font-serif text-sm font-bold leading-tight">
+                  Loómiz Assistant
+                </p>
                 <p className="flex items-center gap-1.5 text-[11px] text-primary-foreground/75">
-                  <span className="h-1.5 w-1.5 rounded-full bg-gold" /> Online · replies instantly
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold" /> Online ·
+                  replies instantly
                 </p>
               </div>
               <button
@@ -162,15 +112,18 @@ export function ChatBot() {
             </div>
 
             {/* Messages */}
-            <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto bg-cream/40 px-4 py-4">
+            <div
+              ref={scrollRef}
+              className="flex-1 space-y-4 overflow-y-auto bg-cream/40 px-4 py-4"
+            >
               {messages.length === 0 && (
                 <div className="rounded-2xl border border-border bg-card p-4 shadow-soft">
                   <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                     <Sparkles size={15} className="text-gold" /> Hi there! 👋
                   </p>
                   <p className="mt-1.5 text-sm text-muted-foreground">
-                    I'm your Loómiz assistant. Ask me anything about TailorPro, Luh Style,
-                    pricing or growing your boutique.
+                    I'm your Loómiz assistant. Ask me anything about TailorPro,
+                    Luh Style, pricing or growing your boutique.
                   </p>
                   <div className="mt-3 flex flex-col gap-2">
                     {SUGGESTIONS.map((s) => (
@@ -189,7 +142,10 @@ export function ChatBot() {
               {messages.map((m) => {
                 const isUser = m.role === "user";
                 return (
-                  <div key={m.id} className={`flex ${isUser ? "justify-end" : "justify-start"}`}>
+                  <div
+                    key={m.id}
+                    className={`flex ${isUser ? "justify-end" : "justify-start"}`}
+                  >
                     <div
                       className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                         isUser
@@ -223,17 +179,10 @@ export function ChatBot() {
                 </div>
               )}
 
-              {fallbackReply && (
-                <div className="rounded-2xl border border-border bg-card px-3.5 py-2.5 text-sm leading-relaxed text-foreground">
-                  <ReactMarkdown>{fallbackReply}</ReactMarkdown>
-                </div>
-              )}
-
-              {error && !fallbackReply && (
-                <div className="rounded-xl bg-destructive/10 px-3 py-2 text-xs text-destructive">
-                  <p className="font-medium">Chat error</p>
-                  <p className="mt-1 break-words">{getErrorMessage(error)}</p>
-                </div>
+              {error && (
+                <p className="rounded-xl bg-destructive/10 px-3 py-2 text-xs text-destructive">
+                  Something went wrong. Please try again.
+                </p>
               )}
             </div>
 

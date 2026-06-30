@@ -14,7 +14,10 @@ export const Route = createFileRoute("/pricing")({
           "Choose the Loómiz plan that fits your boutique — Starter, Growth or Atelier. Transparent monthly and yearly pricing with no hidden fees.",
       },
       { property: "og:title", content: "Pricing — Loómiz" },
-      { property: "og:description", content: "Simple, transparent pricing for tailoring businesses." },
+      {
+        property: "og:description",
+        content: "Simple, transparent pricing for tailoring businesses.",
+      },
     ],
   }),
   component: Pricing,
@@ -26,7 +29,13 @@ const PLANS = [
     monthly: 0,
     yearly: 0,
     tagline: "For new boutiques finding their feet.",
-    features: ["Up to 50 orders / mo", "Basic dashboard", "1 staff account", "Luh Style profile", "Community support"],
+    features: [
+      "Up to 50 orders / mo",
+      "Basic dashboard",
+      "1 staff account",
+      "Luh Style profile",
+      "Community support",
+    ],
     featured: false,
   },
   {
@@ -34,7 +43,14 @@ const PLANS = [
     monthly: 999,
     yearly: 9990,
     tagline: "For growing boutiques that want more.",
-    features: ["Unlimited orders", "Bookings & calendar", "5 staff accounts", "Analytics & reports", "Priority support", "Featured on Luh Style"],
+    features: [
+      "Unlimited orders",
+      "Bookings & calendar",
+      "5 staff accounts",
+      "Analytics & reports",
+      "Priority support",
+      "Featured on Luh Style",
+    ],
     featured: true,
   },
   {
@@ -42,7 +58,14 @@ const PLANS = [
     monthly: 2499,
     yearly: 24990,
     tagline: "For established ateliers at scale.",
-    features: ["Everything in Growth", "Unlimited staff", "Advanced analytics", "Dedicated manager", "Custom branding", "API access"],
+    features: [
+      "Everything in Growth",
+      "Unlimited staff",
+      "Advanced analytics",
+      "Dedicated manager",
+      "Custom branding",
+      "API access",
+    ],
     featured: false,
   },
 ];
@@ -56,7 +79,8 @@ function Pricing() {
         eyebrow="Pricing"
         title={
           <>
-            Plans that grow <span className="text-gradient-green">with you</span>
+            Plans that grow{" "}
+            <span className="text-gradient-green">with you</span>
           </>
         }
         subtitle="Start free, upgrade when you're ready. No hidden fees, cancel anytime."
@@ -64,7 +88,9 @@ function Pricing() {
 
       <section className="mx-auto max-w-7xl px-5 pb-20 lg:px-8 lg:pb-28">
         <Reveal className="mb-12 flex items-center justify-center gap-3">
-          <span className={`text-sm font-medium ${!yearly ? "text-foreground" : "text-muted-foreground"}`}>
+          <span
+            className={`text-sm font-medium ${!yearly ? "text-foreground" : "text-muted-foreground"}`}
+          >
             Monthly
           </span>
           <button
@@ -78,7 +104,9 @@ function Pricing() {
               className={`absolute top-1 h-5 w-5 rounded-full bg-card shadow-soft transition-all ${yearly ? "left-6" : "left-1"}`}
             />
           </button>
-          <span className={`text-sm font-medium ${yearly ? "text-foreground" : "text-muted-foreground"}`}>
+          <span
+            className={`text-sm font-medium ${yearly ? "text-foreground" : "text-muted-foreground"}`}
+          >
             Yearly
           </span>
           <span className="rounded-full bg-gold-soft/40 px-2.5 py-1 text-xs font-bold text-accent-foreground">
@@ -103,18 +131,26 @@ function Pricing() {
                       <Sparkles size={12} /> Most popular
                     </span>
                   )}
-                  <h3 className={`font-serif text-2xl font-bold ${plan.featured ? "" : "text-foreground"}`}>
+                  <h3
+                    className={`font-serif text-2xl font-bold ${plan.featured ? "" : "text-foreground"}`}
+                  >
                     {plan.name}
                   </h3>
-                  <p className={`mt-1 text-sm ${plan.featured ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
+                  <p
+                    className={`mt-1 text-sm ${plan.featured ? "text-primary-foreground/80" : "text-muted-foreground"}`}
+                  >
                     {plan.tagline}
                   </p>
                   <p className="mt-6 flex items-end gap-1">
                     <span className="font-serif text-4xl font-bold">
-                      {price === 0 ? "Free" : `₹${price.toLocaleString("en-IN")}`}
+                      {price === 0
+                        ? "Free"
+                        : `₹${price.toLocaleString("en-IN")}`}
                     </span>
                     {price !== 0 && (
-                      <span className={`mb-1 text-sm ${plan.featured ? "text-primary-foreground/70" : "text-muted-foreground"}`}>
+                      <span
+                        className={`mb-1 text-sm ${plan.featured ? "text-primary-foreground/70" : "text-muted-foreground"}`}
+                      >
                         /{yearly ? "yr" : "mo"}
                       </span>
                     )}
@@ -127,7 +163,13 @@ function Pricing() {
                           size={17}
                           className={`mt-0.5 shrink-0 ${plan.featured ? "text-gold" : "text-primary"}`}
                         />
-                        <span className={plan.featured ? "text-primary-foreground/90" : "text-foreground/80"}>
+                        <span
+                          className={
+                            plan.featured
+                              ? "text-primary-foreground/90"
+                              : "text-foreground/80"
+                          }
+                        >
                           {f}
                         </span>
                       </li>

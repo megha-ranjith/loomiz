@@ -15,7 +15,10 @@ export const Route = createFileRoute("/")({
         content:
           "Loómiz unites TailorPro business management with Luh Style fashion discovery — manage orders, bookings and payments while attracting more customers.",
       },
-      { property: "og:title", content: "Loómiz — One Platform for Tailoring Businesses" },
+      {
+        property: "og:title",
+        content: "Loómiz — One Platform for Tailoring Businesses",
+      },
       {
         property: "og:description",
         content:
